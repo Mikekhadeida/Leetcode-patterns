@@ -1,33 +1,46 @@
-# LeetCode & Java DSA Practice
+import java.util.Stack;
 
-This repository contains my Java solutions, notes, and practice for LeetCode and data structures & algorithms.
+class Solution {
+    public String removeStars(String s) {
+        Stack<Character> stack = new Stack<>();
 
-## Topics I'm Practicing
+        // Iterate through the string from left to right.
+        for (int i = 0; i < s.length(); i++) {
 
-- Arrays
-- HashSet
-- HashMap
-- ArrayList
-- LinkedList
-- Two Pointers
-- Sliding Window
-- Stack
-- Loops and enhanced for loops
-- `contains()`, `add()`, and collection operations
+            // Push regular characters onto the stack.
+            if (s.charAt(i) != '*') {
+                stack.push(s.charAt(i));
+            } else {
+                // Remove the closest remaining character to the left.
+                stack.pop();
+            }
+        }
 
-## Current Focus
+        // Build a string from the remaining characters.
+        StringBuilder sb = new StringBuilder();
 
-I am currently practicing how to:
+        // Traverse the stack from bottom to top.
+        for (char c : stack) {
+            sb.append(c);
+        }
 
-- Store values in Java collections
-- Compare values between arrays and sets
-- Remove duplicate values
-- Build and return result lists
-- Understand when to use `HashSet`, `ArrayList`, and `LinkedList`
-- Improve problem-solving without relying only on memorized solutions
+        // Convert StringBuilder into a String and return it.
+        return sb.toString();
+    }
+}
 
-## Goal
+## Complexity
 
-Strengthen my Java fundamentals, data structures, and algorithm skills for entry-level software engineering interviews.
+**Time Complexity: O(n)**
 
-I am also using this repository to document what I learn while solving problems step by step.
+- Iterating through the input string — O(n)
+- Iterating through the remaining characters in the stack — O(n)
+- Total: O(n + n) = O(n)
+
+**Space Complexity: O(n)**
+
+- `Stack<Character>` — O(n)
+- `StringBuilder` — O(n)
+- Total: O(n + n) = O(n)
+
+Both the Stack and StringBuilder can store up to n characters in the worst case, where n is the length of the input string.
