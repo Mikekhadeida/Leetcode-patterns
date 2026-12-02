@@ -26,8 +26,8 @@ public class Main {
             }
         }
         return result; 
-  
-}
+    }
+    
     public static void main(String[] args) {
         int[] nums = {4, 2, 4, 3, 2, 5};
 
